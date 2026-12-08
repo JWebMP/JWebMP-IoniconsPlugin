@@ -27,6 +27,10 @@
             <artifactId>typescript-client</artifactId>
         </dependency>
         <dependency>
+            <groupId>guiced.net</groupId>
+            <artifactId>web</artifactId>
+        </dependency>
+        <dependency>
             <groupId>com.jwebmp</groupId>
             <artifactId>jwebmp-vertx</artifactId>
             <scope>test</scope>

@@ -1,0 +1,37 @@
+Third-party notices
+===================
+
+This project redistributes the browser runtime and SVG icons of Ionicons.
+
+  Package:   ionicons 8.1.1 (npm), https://github.com/ionic-team/ionicons
+  Source:    https://registry.npmjs.org/ionicons/-/ionicons-8.1.1.tgz
+  Integrity: sha512-VJjbZjjyzFmI0MAtlUKRprLpD4MbGbwcijk2aduu/a3jhGhlSUC/tQ2wM3p0/SF44/oDFdl0bdZMya3rZxnoyg==
+  Files:     dist/ionicons/** (1,364 files, 3.2 MB), copied unmodified to src/main/resources/assets/ionicons
+  Licence:   MIT (also packaged as META-INF/licenses/ionicons-LICENSE.txt)
+
+The Ionicons build tool dependency @stencil/core (MIT) is only used by npm to install the package; none of its
+files are redistributed.
+
+----------------------------------------------------------------------------------------------------------------
+
+The MIT License (MIT)
+
+Copyright (c) 2015-present Ionic (http://ionic.io/)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

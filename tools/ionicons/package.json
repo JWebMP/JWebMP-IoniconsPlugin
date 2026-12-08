@@ -1,0 +1,13 @@
+{
+  "name": "jwebmp-ionicons-assets",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Reproducible copy of the Ionicons browser runtime (dist/ionicons) served by the JWebMP Ionicons plugin",
+  "scripts": {
+    "sync": "node sync.mjs",
+    "verify": "node sync.mjs --check"
+  },
+  "dependencies": {
+    "ionicons": "8.1.1"
+  }
+}

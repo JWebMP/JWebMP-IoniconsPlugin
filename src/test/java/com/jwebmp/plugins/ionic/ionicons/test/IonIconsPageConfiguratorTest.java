@@ -27,18 +27,19 @@ class IonIconsPageConfiguratorTest {
     }
 
     @Test
-    void defaultBasePathIsThePinnedNpmRelease() {
-        assertEquals("https://cdn.jsdelivr.net/npm/ionicons@8.1.1/dist/ionicons/", IonIconsPageConfigurator.getBasePath());
+    void defaultBasePathIsSameOriginAndNeverACdn() {
+        assertEquals("/assets/ionicons/", IonIconsPageConfigurator.getBasePath());
         String html = renderedHead(new Page<>());
-        assertTrue(html.contains(RUNTIME.formatted(IonIconsPageConfigurator.DEFAULT_BASE_PATH)), () -> html);
+        assertTrue(html.contains(RUNTIME.formatted("/assets/ionicons/")), () -> html);
+        assertFalse(html.contains("://"), () -> "no external origin expected: " + html);
     }
 
     @Test
     void aSelfHostedBasePathIsUsedAndGetsATrailingSlash() {
-        IonIconsPageConfigurator.setBasePath("/assets/ionicons");
+        IonIconsPageConfigurator.setBasePath("/static/ion");
         String html = renderedHead(new Page<>());
-        assertTrue(html.contains(RUNTIME.formatted("/assets/ionicons/")), () -> html);
-        assertFalse(html.contains("cdn.jsdelivr.net"), () -> html);
+        assertTrue(html.contains(RUNTIME.formatted("/static/ion/")), () -> html);
+        assertFalse(html.contains("/assets/ionicons/ionicons.esm.js"), () -> html);
     }
 
     @Test
@@ -54,6 +55,12 @@ class IonIconsPageConfiguratorTest {
     void disablingTheConfiguratorRemovesTheReference() {
         IonIconsPageConfigurator.setEnabled(false);
         assertFalse(renderedHead(new Page<>()).contains("ionicons.esm.js"));
+    }
+
+    @Test
+    void anAbsoluteHttpsBasePathIsAcceptedForSelfHostingElsewhere() {
+        IonIconsPageConfigurator.setBasePath("https://static.example.com/ionicons");
+        assertTrue(renderedHead(new Page<>()).contains(RUNTIME.formatted("https://static.example.com/ionicons/")));
     }
 
     @Test

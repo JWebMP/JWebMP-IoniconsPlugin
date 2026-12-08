@@ -22,10 +22,10 @@ import java.util.regex.Pattern;
  *   <li><b>Angular builds</b> declare the {@code ionicons} npm package ({@link TsDependency}) and register the
  *       custom element from the boot module ({@code defineCustomElements(window)}).</li>
  *   <li><b>Hosted pages</b> (a rendered {@code Page}) receive one {@code <script type="module">} reference to the
- *       Ionicons runtime ({@code ionicons.esm.js}). The runtime loads the individual SVG icons relative to its own
- *       location, so the script and the {@code svg/} folder must be served from the same base path. The default
- *       base path is the pinned jsDelivr copy of the npm package; to self-host, copy
- *       {@code node_modules/ionicons/dist/ionicons} to a served folder and call {@link #setBasePath(String)}.</li>
+ *       Ionicons runtime ({@code ionicons.esm.js}). The runtime and the {@code svg/} icons it loads are packaged in
+ *       this jar from the pinned npm release and served same-origin by {@link IonIconsRoutes}; no CDN is used. To
+ *       self-host elsewhere, copy {@code node_modules/ionicons/dist/ionicons} to a served folder and call
+ *       {@link #setBasePath(String)}.</li>
  * </ul>
  * The browser reference is only added when this configurator is {@linkplain #isEnabled() enabled}.
  *
@@ -56,10 +56,10 @@ import java.util.regex.Pattern;
 @NgBootConstructorBody("defineCustomElements(window);")
 public class IonIconsPageConfigurator implements IPageConfigurator<IonIconsPageConfigurator> {
     /**
-     * The default location of the Ionicons runtime: the pinned npm release on jsDelivr.
+     * The default location of the Ionicons runtime: the same-origin route served from the files packaged in this
+     * jar by {@link IonIconsRoutes}.
      */
-    public static final String DEFAULT_BASE_PATH =
-            "https://cdn.jsdelivr.net/npm/ionicons@" + IonIcons.IONICONS_VERSION + "/dist/ionicons/";
+    public static final String DEFAULT_BASE_PATH = "/assets/ionicons/";
 
     /**
      * The runtime entry point, relative to the base path.

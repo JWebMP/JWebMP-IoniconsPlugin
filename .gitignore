@@ -19,3 +19,4 @@ persistence.xml
 /dependency-reduced-pom.xml
 /flatter.pom
 /logs/
+/tools/ionicons/node_modules/
